@@ -4,8 +4,11 @@
 
 models:
   - type: main
-    engine:groq
+    engine: groq
     model:  openai/gpt-oss-120b
+    api_key_env_var: GROQ_API_KEY
+    parameters:
+      base_url: https://api.groq.com/openai/v1
 
 rails:
   input:

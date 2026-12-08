@@ -6,6 +6,9 @@ models:
   - type: main
     engine: groq
     model:  openai/gpt-oss-120b
+    api_key_env_var: GROQ_API_KEY
+    parameters:
+      base_url: https://api.groq.com/openai/v1
   # Used to embed the example user messages in rails.co and compare them with the real message
   - type: embeddings
     engine: gemini
