@@ -1,0 +1,20 @@
+models:
+  - type: main
+    engine: groq
+    model: openai/gpt-oss-120b
+    api_key_env_var: GROQ_API_KEY
+    parameters:
+      base_url: https://api.groq.com/openai/v1
+
+rails:
+  config:
+    sensitive_data_detection:
+      output:
+        entities:
+          - PERSON
+          - EMAIL_ADDRESS
+          - PHONE_NUMBER
+          - CREDIT_CARD
+  output:
+    flows:
+      - mask sensitive data on output
