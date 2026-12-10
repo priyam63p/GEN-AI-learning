@@ -1,0 +1,19 @@
+[project]
+name = "expsense-tracker"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "priyam63p", email = "priyampatra63@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastmcp>=4.2.8",
+]
+
+[project.scripts]
+expsense-tracker = "expsense_tracker:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
