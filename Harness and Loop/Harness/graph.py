@@ -1,3 +1,4 @@
+import re
 from typing import TypedDict, Literal
 from langgraph.graph import StateGraph, START, END
 
@@ -69,7 +70,7 @@ def router_node(state: SupportState):
     If a rule is simple and predictable, normal Python code is often
     cheaper, faster and easier to test.
     """
-    question = state["question"].lower()
+    words = set(re.findall(r"\b\w+\b", state["question"].lower()))
 
     technical_words = [
         "error", "bug", "login", "api", "install",
@@ -80,9 +81,9 @@ def router_node(state: SupportState):
         "billing", "subscription", "plan", "charged"
     ]
 
-    if any(word in question for word in technical_words):
+    if any(word in words for word in technical_words):
         route = "technical"
-    elif any(word in question for word in billing_words):
+    elif any(word in words for word in billing_words):
         route = "billing"
     else:
         route = "general"
@@ -192,9 +193,10 @@ def run_support_system(question: str):
     }
 
     result = support_graph.invoke(initial_state)
+    answer = result["final_answer"].replace("*", "")
 
     return {
         "route": result.get("route", "blocked"),
-        "answer": result["final_answer"],
+        "answer": answer,
         "trace": result.get("trace", []),
     }

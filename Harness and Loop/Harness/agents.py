@@ -85,6 +85,8 @@ Check the draft answer for:
 
 Rewrite the answer if needed.
 Keep the final answer concise and beginner-friendly.
+Use plain text only. Do not use Markdown or asterisk characters. Use hyphens
+instead of asterisk bullets.
 
 Original customer question:
 {question}
